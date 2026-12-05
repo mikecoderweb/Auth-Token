@@ -19,7 +19,7 @@ async function register(req, res) {
 
     const existing = await User.findOne({ email: email.toLowerCase() });
     if (existing) {
-      return res.status(409).json({ message: 'Bu email allaqachon ro\'yxatdan o\'tgan' });
+      return res.status(409).json({ message: 'Bu email allaqaçon röyxatdan ötgan' });
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
@@ -44,12 +44,12 @@ async function login(req, res) {
 
     const user = await User.findOne({ email: email.toLowerCase() });
     if (!user) {
-      return res.status(401).json({ message: 'Email yoki parol noto\'g\'ri' });
+      return res.status(401).json({ message: 'Email yoki parol notöğri' });
     }
 
     const isMatch = await bcrypt.compare(password, user.passwordHash);
     if (!isMatch) {
-      return res.status(401).json({ message: 'Email yoki parol noto\'g\'ri' });
+      return res.status(401).json({ message: 'Email yoki parol notöğri' });
     }
 
     const accessToken = signAccessToken(user);
@@ -87,7 +87,7 @@ async function refresh(req, res) {
       payload = verifyRefreshToken(incomingToken);
     } catch (e) {
       clearRefreshCookie(res);
-      return res.status(401).json({ message: 'Refresh token yaroqsiz yoki muddati o\'tgan' });
+      return res.status(401).json({ message: 'Refresh token yaroqsiz yoki muddati ötgan' });
     }
 
     const incomingHash = hashToken(incomingToken);
@@ -112,7 +112,7 @@ async function refresh(req, res) {
     const user = await User.findById(payload.sub);
     if (!user) {
       clearRefreshCookie(res);
-      return res.status(401).json({ message: 'Foydalanuvchi topilmadi' });
+      return res.status(401).json({ message: 'Foydalanuvçi topilmadi' });
     }
     const newRefreshToken = signRefreshToken(user);
 
@@ -148,7 +148,7 @@ async function logout(req, res) {
       );
     }
     clearRefreshCookie(res);
-    return res.json({ message: 'Chiqish muvaffaqiyatli' });
+    return res.json({ message: 'Çiqiş muvaffaqiyatli' });
   } catch (err) {
     console.error('[logout]', err);
     return res.status(500).json({ message: 'Server xatosi' });
@@ -156,7 +156,7 @@ async function logout(req, res) {
 }
 async function me(req, res) {
   const user = await User.findById(req.user.sub).select('-passwordHash');
-  if (!user) return res.status(404).json({ message: 'Foydalanuvchi topilmadi' });
+  if (!user) return res.status(404).json({ message: 'Foydalanuvçi topilmadi' });
   return res.json(user);
 }
 

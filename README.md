@@ -1,10 +1,10 @@
 # Auth Token
 
-Express + MongoDB: access va refresh token, token almashtirish, sessiyalarni bekor qilish.
+Express + MongoDB: access va refresh token, token almaştiriş, sessiyalarni bekor qiliş.
 
-## Ishga tushirish
+## Işga tuşiriş
 
-Kerak bo'ladi: [Node.js](https://nodejs.org) 18 yoki undan yangi, Git, MongoDB (kompyuterda o'rnatilgan yoki bepul [MongoDB Atlas](https://www.mongodb.com/atlas) klasteri).
+Kerak böladi: [Node.js](https://nodejs.org) 18 yoki undan yangi, Git, MongoDB (kompyuterda örnatilgan yoki bepul [MongoDB Atlas](https://www.mongodb.com/atlas) klasteri).
 
 ```bash
 git clone https://github.com/mikecoderweb/Auth-Token.git
@@ -13,7 +13,7 @@ npm install
 cp .env.example .env
 ```
 
-`.env` ni oching: `MONGO_URI` ni va ikkita maxfiy kalitni yozing. Kalit yaratish (ikki marta ishga tushiring):
+`.env` ni oçing: `MONGO_URI` ni va ikkita maxfiy kalitni yozing. Kalit yaratiş (ikki marta işga tuşiring):
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
@@ -25,22 +25,22 @@ Keyin:
 npm start
 ```
 
-Server `http://localhost:4000` da ishga tushadi.
+Server `http://localhost:4000` da işga tuşadi.
 
 ## Endpoint'lar
 
 | Endpoint | Tavsif |
 |---|---|
-| `GET /health` | Server ishlayaptimi |
+| `GET /health` | Server işlayaptimi |
 | `POST /auth/register` | `name`, `email`, `password` |
 | `POST /auth/login` | `email`, `password`, `deviceName` (ixtiyoriy) |
 | `POST /auth/refresh` | Cookie orqali yangi token juftligi |
 | `POST /auth/logout` | Joriy sessiyani yopadi |
-| `GET /me` | Joriy foydalanuvchi (token kerak) |
-| `GET /sessions` | Sessiyalar ro'yxati (token kerak) |
-| `DELETE /sessions/:id` | Sessiyani bekor qilish (token kerak) |
+| `GET /me` | Joriy foydalanuvçi (token kerak) |
+| `GET /sessions` | Sessiyalar röyxati (token kerak) |
+| `DELETE /sessions/:id` | Sessiyani bekor qiliş (token kerak) |
 
-## Tekshirish
+## Tekşiriş
 
 ```bash
 curl -X POST http://localhost:4000/auth/register -H "Content-Type: application/json" \

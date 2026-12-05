@@ -12,7 +12,7 @@ function requireAuth(req, res, next) {
     req.user = payload; 
     next();
   } catch (err) {
-    return res.status(401).json({ message: 'Access token yaroqsiz yoki muddati o\'tgan' });
+    return res.status(401).json({ message: 'Access token yaroqsiz yoki muddati ötgan' });
   }
 }
 

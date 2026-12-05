@@ -30,10 +30,10 @@ const PORT = process.env.PORT || 4000;
 
 connectDB()
   .then(() => {
-    app.listen(PORT, () => console.log(`[server] Port ${PORT} da ishga tushdi`));
+    app.listen(PORT, () => console.log(`[server] Port ${PORT} da işga tuşdi`));
   })
   .catch((err) => {
-    console.error('[db] Ulanishda xato:', err);
+    console.error('[db] Ulanişda xato:', err);
     process.exit(1);
   });
 
